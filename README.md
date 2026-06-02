@@ -1,79 +1,66 @@
-# Decision Tree Classifier — ID3 Algorithm
+# Machine Learning Algorithms from Scratch
 
-A from-scratch implementation of the ID3 decision tree algorithm in Python using only NumPy.
+From-scratch implementations of core machine learning algorithms using only NumPy. No scikit-learn or PyTorch — every model is built from first principles.
 
-Developed as part of CS 349 (Machine Learning) at Northwestern University.
+Developed across five projects in CS 349 (Machine Learning) at Northwestern University.
 
-## Overview
+---
 
-This project implements a binary decision tree classifier that supports both binary and continuous attributes. The tree is built using the ID3 algorithm, selecting splits by maximizing **information gain** (measured via Gini impurity reduction) at each node.
+## Algorithms
 
-## Implementation
+### [Decision Tree](decision-tree/) — ID3 Algorithm
+Recursive binary decision tree with information gain (Gini impurity) for attribute selection. Supports binary and continuous attributes via median splitting.
 
-### Core Algorithm (`src/decision_tree.py`)
+Key files: `src/decision_tree.py`, `src/metrics.py`
 
-- **`DecisionTree`** — Recursive ID3 tree builder and predictor
-  - Splits on binary attributes at threshold 0.5
-  - Splits on continuous attributes at the median
-  - Stops recursion when labels are pure, data is empty, or all attributes are exhausted
-- **`information_gain`** — Computes purity gain for a candidate attribute split
-- **`gini_impurity`** — Measures label impurity in a dataset partition
+### [Regression & Perceptron](regression/)
+- **Linear Regression** — closed-form and gradient descent solutions
+- **Logistic Regression** — sigmoid activation, binary cross-entropy loss, gradient descent
+- **Perceptron** — online learning with the classic Rosenblatt update rule
+- **Custom Transforms** — feature engineering pipeline
 
-### Evaluation Metrics (`src/metrics.py`)
+Key files: `src/regression.py`, `src/logistic_regression.py`, `src/perceptron.py`
 
-| Metric | Description |
-|--------|-------------|
-| Confusion matrix | 2×2 matrix of TP, TN, FP, FN counts |
-| Accuracy | Fraction of correctly classified examples |
-| Precision & Recall | With zero-division handling |
-| F1 score | Harmonic mean of precision and recall |
+### [Neural Network](neural-network/)
+Modular feedforward neural network built from scratch:
+- Dense layers with configurable activations
+- Forward and backward pass (manual backpropagation)
+- Loss functions: MSE, cross-entropy
+- Regularization: L1, L2, dropout
 
-### ML Pipeline (`src/experiment.py`)
+Key files: `src/layers.py`, `src/model.py`, `src/loss.py`, `src/regularization.py`
 
-End-to-end workflow: load CSV data → train/test split → fit → predict → evaluate accuracy.
+### [Naive Bayes & EM](naive-bayes/)
+- **Naive Bayes Classifier** — multinomial and Gaussian variants with Laplace smoothing
+- **Naive Bayes with EM** — semi-supervised learning using the Expectation-Maximization algorithm
+- **Sparse Matrix Operations** — efficient text feature representations
 
-### Baseline (`src/predict_mode.py`)
+Key files: `src/naive_bayes.py`, `src/naive_bayes_em.py`
 
-A `PredictMode` classifier that always predicts the most frequent class label — used as a baseline to benchmark the decision tree.
+### [KNN & Reinforcement Learning](reinforcement-learning/)
+- **K-Nearest Neighbors** — with multiple distance metrics (Euclidean, cosine, etc.)
+- **Multi-Armed Bandit** — epsilon-greedy and UCB exploration strategies
+- **Q-Learning** — tabular Q-learning on a simple grid environment
 
-### NumPy Foundations (`src/numpy_practice.py`)
+Key files: `src/k_nearest_neighbor.py`, `src/q_learning.py`, `src/multi_armed_bandit.py`
 
-Vectorized implementations of common array operations using NumPy broadcasting, boolean indexing, and advanced slicing — no Python loops.
+---
 
-## Datasets
-
-The `data/` directory contains several benchmark datasets:
-
-| Dataset | Description |
-|---------|-------------|
-| `play-tennis.csv` | Classic decision tree example |
-| `ivy-league.csv` | Admissions classification |
-| `xor-easy.csv` / `xor-hard.csv` | Non-linearly separable XOR patterns |
-| `circles-easy.csv` / `circles-hard.csv` | Concentric circle distributions |
-| `blobs.csv` | Gaussian blob clusters |
-
-## Usage
+## Running Any Module
 
 ```bash
 # Install dependencies (conda)
-conda env create -f environment.yml
+conda env create -f <module>/environment.yml
 conda activate cs349
 
 # Or with uv
-uv sync
+cd <module> && uv sync
 
-# Run an experiment
-python -c "
-from src.experiment import run
-accuracy = run('data/ivy-league.csv', 'decision_tree', fraction=0.8)
-print(f'Accuracy: {accuracy:.3f}')
-"
-
-# Run tests
-python -m pytest tests/
+# Run tests for a module
+cd <module> && python -m pytest tests/
 ```
 
 ## Tech Stack
 
 - Python 3
-- NumPy (sole dependency for core implementation)
+- NumPy — sole dependency for all core implementations
